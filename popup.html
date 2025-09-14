@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>YouTube Feed Modifier</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="main">Main</button>
+        <button class="tab-btn" data-tab="advanced">Advanced</button>
+        <button class="tab-btn" data-tab="profiles">Profiles</button>
+      </div>
+
+      <div id="main" class="tab-content active">
+        <h2>YouTube Feed Modifier</h2>
+        <label for="keywords">Keywords (comma-separated):</label>
+        <input
+          type="text"
+          id="keywords"
+          placeholder="e.g., tech, AI, tutorials"
+        />
+        <label for="feedPrefs">Feed Preference:</label>
+        <textarea
+          id="feedPrefs"
+          placeholder="e.g., I want educational tech videos, no clickbait"
+        ></textarea>
+        <label for="apiChoice">Choose AI Service:</label>
+        <select id="apiChoice">
+          <option value="openai">OpenAI (GPT-3.5)</option>
+          <option value="openai-4">OpenAI (GPT-4)</option>
+          <option value="gemini">Gemini Flash</option>
+          <option value="gemini-pro">Gemini Pro</option>
+        </select>
+        <label for="apiKey">API Key:</label>
+        <input type="text" id="apiKey" placeholder="Paste your API key here" />
+        <button id="saveBtn">Save & Apply</button>
+        <p id="status"></p>
+      </div>
+
+      <div id="advanced" class="tab-content">
+        <h3>Advanced Settings</h3>
+        <label for="intensity">Interaction Intensity:</label>
+        <input type="range" id="intensity" min="0" max="100" value="50">
+        <span id="intensityValue">50%</span>
+        <small>Low: Filter only | High: Aggressive likes/subscribes</small>
+        
+        <label>Interaction Preferences:</label>
+        <label>
+          <input type="checkbox" id="enableLikes" checked> Like videos matching AI recommendations
+        </label>
+        <label>
+          <input type="checkbox" id="enableSubscribes" checked> Subscribe to suggested channels
+        </label>
+        <label>
+          <input type="checkbox" id="enableNotInterested"> Mark irrelevant videos as "Not Interested"
+        </label>
+        
+        <label for="maxVideos">Max Videos to Process:</label>
+        <input type="number" id="maxVideos" min="10" max="100" value="30">
+        
+        <label>
+          <input type="checkbox" id="enableNotifications"> Enable completion notifications
+        </label>
+        
+        <label>
+          <input type="checkbox" id="privacyMode"> Privacy mode (no data saving)
+        </label>
+        
+        <button id="resetBtn">Reset Interactions</button>
+        <button id="exportBtn">Export Settings</button>
+        <button id="importBtn">Import Settings</button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+
+      <div id="profiles" class="tab-content">
+        <h3>Profile Management</h3>
+        <label for="profileSelect">Current Profile:</label>
+        <select id="profileSelect">
+          <option value="default">Default</option>
+        </select>
+        <button id="newProfileBtn">New Profile</button>
+        <button id="deleteProfileBtn">Delete Profile</button>
+        
+        <label for="profileName">Profile Name:</label>
+        <input type="text" id="profileName" placeholder="e.g., Work, Entertainment">
+        <button id="saveProfileBtn">Save Profile</button>
+        
+        <div id="analytics">
+          <h4>Analytics</h4>
+          <p>Videos processed: <span id="videosProcessed">0</span></p>
+          <p>Videos liked: <span id="videosLiked">0</span></p>
+          <p>Channels subscribed: <span id="channelsSubscribed">0</span></p>
+          <p>Last updated: <span id="lastUpdated">Never</span></p>
+        </div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
