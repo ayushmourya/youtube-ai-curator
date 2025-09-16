@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Feed Curator",
+  "name": "AI YouTube Feed Curator",
   "version": "1.2",
   "description": "Customizes YouTube feed with automated searches and AI-driven interactions using Gemini.",
   "permissions": [
