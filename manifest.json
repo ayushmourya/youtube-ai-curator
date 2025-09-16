@@ -1,10 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Feed Modifier",
+  "name": "YouTube Feed Curator",
   "version": "1.2",
-  "description": "Customizes YouTube feed with automated searches and AI-driven interactions using OpenAI or Gemini.",
-  "permissions": ["activeTab", "storage", "clipboardRead", "notifications", "scripting"],
-  "host_permissions": ["*://*.youtube.com/*", "*://*.googleapis.com/*", "*://*.openai.com/*"],
+  "description": "Customizes YouTube feed with automated searches and AI-driven interactions using Gemini.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "clipboardRead",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": ["*://*.youtube.com/*", "*://*.googleapis.com/*"],
   "action": {
     "default_popup": "popup.html"
   },

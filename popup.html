@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>YouTube Feed Modifier</title>
+    <title>YouTube Feed Curator</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
@@ -13,7 +13,7 @@
       </div>
 
       <div id="main" class="tab-content active">
-        <h2>YouTube Feed Modifier</h2>
+        <h2>YouTube Feed Curator</h2>
         <label for="keywords">Keywords (comma-separated):</label>
         <input
           type="text"
@@ -27,8 +27,6 @@
         ></textarea>
         <label for="apiChoice">Choose AI Service:</label>
         <select id="apiChoice">
-          <option value="openai">OpenAI (GPT-3.5)</option>
-          <option value="openai-4">OpenAI (GPT-4)</option>
           <option value="gemini">Gemini Flash</option>
           <option value="gemini-pro">Gemini Pro</option>
         </select>
@@ -41,36 +39,46 @@
       <div id="advanced" class="tab-content">
         <h3>Advanced Settings</h3>
         <label for="intensity">Interaction Intensity:</label>
-        <input type="range" id="intensity" min="0" max="100" value="50">
+        <input type="range" id="intensity" min="0" max="100" value="50" />
         <span id="intensityValue">50%</span>
         <small>Low: Filter only | High: Aggressive likes/subscribes</small>
-        
+
         <label>Interaction Preferences:</label>
         <label>
-          <input type="checkbox" id="enableLikes" checked> Like videos matching AI recommendations
+          <input type="checkbox" id="enableLikes" checked /> Like videos
+          matching AI recommendations
         </label>
         <label>
-          <input type="checkbox" id="enableSubscribes" checked> Subscribe to suggested channels
+          <input type="checkbox" id="enableSubscribes" checked /> Subscribe to
+          suggested channels
         </label>
         <label>
-          <input type="checkbox" id="enableNotInterested"> Mark irrelevant videos as "Not Interested"
+          <input type="checkbox" id="enableNotInterested" /> Mark irrelevant
+          videos as "Not Interested"
         </label>
-        
+
         <label for="maxVideos">Max Videos to Process:</label>
-        <input type="number" id="maxVideos" min="10" max="100" value="30">
-        
+        <input type="number" id="maxVideos" min="10" max="100" value="30" />
+
         <label>
-          <input type="checkbox" id="enableNotifications"> Enable completion notifications
+          <input type="checkbox" id="enableNotifications" /> Enable completion
+          notifications
         </label>
-        
+
         <label>
-          <input type="checkbox" id="privacyMode"> Privacy mode (no data saving)
+          <input type="checkbox" id="privacyMode" /> Privacy mode (no data
+          saving)
         </label>
-        
+
         <button id="resetBtn">Reset Interactions</button>
         <button id="exportBtn">Export Settings</button>
         <button id="importBtn">Import Settings</button>
-        <input type="file" id="importFile" accept=".json" style="display: none;">
+        <input
+          type="file"
+          id="importFile"
+          accept=".json"
+          style="display: none"
+        />
       </div>
 
       <div id="profiles" class="tab-content">
@@ -81,11 +89,15 @@
         </select>
         <button id="newProfileBtn">New Profile</button>
         <button id="deleteProfileBtn">Delete Profile</button>
-        
+
         <label for="profileName">Profile Name:</label>
-        <input type="text" id="profileName" placeholder="e.g., Work, Entertainment">
+        <input
+          type="text"
+          id="profileName"
+          placeholder="e.g., Work, Entertainment"
+        />
         <button id="saveProfileBtn">Save Profile</button>
-        
+
         <div id="analytics">
           <h4>Analytics</h4>
           <p>Videos processed: <span id="videosProcessed">0</span></p>
