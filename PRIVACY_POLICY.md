@@ -75,9 +75,7 @@ AI YouTube Feed Curator is committed to protecting your privacy. This privacy po
 ### Permission Usage
 - **activeTab:** Access current YouTube tab to apply content filtering
 - **storage:** Store your preferences and settings locally
-- **clipboardRead:** Allow easy import of keywords and API keys
 - **notifications:** Provide feedback about curation process
-- **scripting:** Inject filtering logic into YouTube pages
 - **host_permissions:** Access YouTube and Google API endpoints only
 
 ### Permission Limitations

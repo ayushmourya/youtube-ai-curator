@@ -6,9 +6,7 @@
   "permissions": [
     "activeTab",
     "storage",
-    "clipboardRead",
-    "notifications",
-    "scripting"
+    "notifications"
   ],
   "host_permissions": ["*://*.youtube.com/*", "*://*.googleapis.com/*"],
   "icons": {
